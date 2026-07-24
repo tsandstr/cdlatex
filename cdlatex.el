@@ -600,6 +600,11 @@ letter, the parenthesis will be removed."
   :group 'cdlatex-miscellaneous-configurations
   :type '(boolean))
 
+(defcustom cdlatex-simplify-sub-super-scripts-regexp "[_^]{[-+0-9a-zA-Z]}"
+  "A regular expression used to identify sub- and superscripts for simplification."
+  :group 'cdlatex-miscelaneous-configurations
+  :type '(regexp))
+
 (defcustom cdlatex-sub-super-scripts-outside-math-mode t
   "Non-nil means, inserting ^ or _ will add dollars outside math environment.
 So in text mode surrounding dollars and braces will be added with `_' and `^'.
@@ -962,7 +967,7 @@ Sounds strange?  Try it out!"
     (cond
      ((looking-at "}\\|\\]\\|)")
       (forward-char -3)
-      (if (and (looking-at "[_^]{[-+0-9a-zA-Z]}")
+      (if (and (looking-at cdlatex-simplify-sub-super-scripts-regexp)
                cdlatex-simplify-sub-super-scripts)
           ;; simplify sub/super script
           (progn (forward-char 1)
